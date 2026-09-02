@@ -3,524 +3,823 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sham Melbin S — Software Engineer</title>
+<title>Sham Melbin S | Full Stack Software Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --bg:#09090B;
-    --card:#141416;
-    --card-border:#232327;
-    --primary:#4F46E5;
-    --primary-soft:#4F46E522;
-    --accent:#22C55E;
-    --text:#FAFAFA;
-    --muted:#9A9AA2;
-    --mono:'JetBrains Mono', 'Fira Code', monospace;
-    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
-  }
-  a{color:inherit;text-decoration:none;}
-  ::selection{background:var(--primary);color:#fff;}
 
-  /* NAV */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;justify-content:space-between;align-items:center;
-    padding:18px 6%;
-    background:rgba(9,9,11,0.75);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--card-border);
-  }
-  .logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:0.5px;}
-  .logo span{color:var(--accent);}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);}
-  .nav-links a{transition:color 0.2s;}
-  .nav-links a:hover{color:var(--text);}
-  .nav-cta{
-    font-family:var(--mono);font-size:13px;
-    border:1px solid var(--card-border);
-    padding:7px 14px;border-radius:6px;
-    transition:border-color 0.2s, color 0.2s;
-  }
-  .nav-cta:hover{border-color:var(--accent);color:var(--accent);}
-  .burger{display:none;font-size:22px;cursor:pointer;background:none;border:none;color:var(--text);}
+*{margin:0;padding:0;box-sizing:border-box}
 
-  section{padding:120px 6% 100px;max-width:1180px;margin:0 auto;}
+:root{
+--bg:#050816;
+--card:#0f172a;
+--border:#1e293b;
+--text:#f8fafc;
+--muted:#94a3b8;
+--accent:#3b82f6;
+--accent2:#22c55e;
+}
 
-  /* HERO */
-  .hero{
-    min-height:100vh;
-    display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;
-    align-items:center;
-    padding-top:100px;
-  }
-  .eyebrow{
-    font-family:var(--mono);font-size:13px;color:var(--accent);
-    display:flex;align-items:center;gap:8px;margin-bottom:18px;
-  }
-  .eyebrow::before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%;
-    box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite;}
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(34,197,94,0.5);}
-    70%{box-shadow:0 0 0 8px rgba(34,197,94,0);}
-    100%{box-shadow:0 0 0 0 rgba(34,197,94,0);}
-  }
-  h1.hero-title{
-    font-size:clamp(36px,5vw,58px);
-    font-weight:700;line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;
-  }
-  h1.hero-title .grad{
-    background:linear-gradient(90deg,var(--primary),#8B7FFF);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero-sub{color:var(--muted);font-size:17px;max-width:480px;margin-bottom:32px;}
-  .hero-sub b{color:var(--text);font-weight:600;}
-  .hero-actions{display:flex;gap:14px;margin-bottom:48px;flex-wrap:wrap;}
-  .btn{
-    font-family:var(--sans);font-weight:600;font-size:14.5px;
-    padding:13px 24px;border-radius:8px;cursor:pointer;
-    transition:transform 0.15s, box-shadow 0.15s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-primary{background:var(--primary);color:#fff;border:1px solid var(--primary);}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--primary-soft);}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--card-border);}
-  .btn-ghost:hover{border-color:var(--muted);transform:translateY(-2px);}
+html{scroll-behavior:smooth}
 
-  .hero-stats{display:flex;gap:36px;}
-  .stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--text);}
-  .stat span{font-size:12.5px;color:var(--muted);}
+body{
+font-family:Inter,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+}
 
-  /* TERMINAL — signature element */
-  .terminal{
-    background:var(--card);border:1px solid var(--card-border);
-    border-radius:12px;overflow:hidden;
-    box-shadow:0 20px 60px rgba(0,0,0,0.5);
-  }
-  .term-bar{
-    display:flex;align-items:center;gap:8px;
-    padding:12px 16px;border-bottom:1px solid var(--card-border);
-    background:#0F0F11;
-  }
-  .term-dot{width:11px;height:11px;border-radius:50%;}
-  .term-bar span:nth-child(1){background:#FF5F56;}
-  .term-bar span:nth-child(2){background:#FFBD2E;}
-  .term-bar span:nth-child(3){background:#27C93F;}
-  .term-title{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--muted);}
-  .term-body{padding:22px 20px;font-family:var(--mono);font-size:13.5px;min-height:280px;}
-  .term-line{margin-bottom:10px;color:var(--muted);}
-  .term-line .prompt{color:var(--accent);}
-  .term-line .path{color:#8B7FFF;}
-  .term-out{color:var(--text);margin-bottom:16px;padding-left:2px;}
-  .term-out b{color:var(--accent);}
-  #typed-cursor{display:inline-block;width:7px;height:14px;background:var(--accent);
-    vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
-  @keyframes blink{50%{opacity:0;}}
+.container{
+max-width:1150px;
+margin:auto;
+padding:24px;
+}
 
-  /* SECTION HEADERS */
-  .sec-head{margin-bottom:48px;}
-  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:8px;display:block;}
-  .sec-title{font-size:clamp(26px,3.5vw,36px);font-weight:700;letter-spacing:-1px;}
-  .sec-desc{color:var(--muted);max-width:520px;margin-top:10px;font-size:15px;}
+nav{
+position:sticky;
+top:0;
+backdrop-filter:blur(16px);
+background:rgba(5,8,22,.75);
+border-bottom:1px solid rgba(255,255,255,.05);
+z-index:99;
+}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease, transform 0.6s ease;}
-  .reveal.in{opacity:1;transform:translateY(0);}
+.nav-inner{
+max-width:1150px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 24px;
+}
 
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
-  .about-text p{color:var(--muted);margin-bottom:16px;font-size:15.5px;}
-  .about-text b{color:var(--text);}
-  .chip-grid{display:flex;flex-wrap:wrap;gap:10px;}
-  .chip{
-    font-family:var(--mono);font-size:13px;padding:8px 14px;
-    background:var(--card);border:1px solid var(--card-border);border-radius:20px;
-    color:var(--text);display:flex;align-items:center;gap:7px;
-  }
-  .chip::before{content:'✓';color:var(--accent);font-size:11px;}
+nav a{
+color:#cbd5e1;
+text-decoration:none;
+margin-left:22px;
+font-size:.95rem;
+transition:.3s;
+}
 
-  /* EXPERIENCE TIMELINE */
-  .timeline{position:relative;padding-left:32px;}
-  .timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;
-    background:linear-gradient(var(--primary),var(--card-border));}
-  .tl-item{position:relative;padding-bottom:44px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-dot{position:absolute;left:-32px;top:4px;width:12px;height:12px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--primary);}
-  .tl-year{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:4px;}
-  .tl-role{font-size:19px;font-weight:700;}
-  .tl-company{color:var(--muted);font-size:14px;margin-bottom:14px;}
-  .tl-bullets{list-style:none;}
-  .tl-bullets li{
-    color:var(--muted);font-size:14.5px;margin-bottom:8px;padding-left:18px;position:relative;
-  }
-  .tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--primary);}
-  .tl-stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
-  .tl-stack span{font-family:var(--mono);font-size:11.5px;color:var(--accent);
-    background:#22C55E14;padding:4px 10px;border-radius:5px;}
+nav a:hover{color:white}
 
-  /* PROJECTS */
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .proj-card{
-    background:var(--card);border:1px solid var(--card-border);border-radius:14px;
-    padding:26px;transition:transform 0.25s, border-color 0.25s;cursor:default;
-  }
-  .proj-card:hover{transform:translateY(-6px);border-color:var(--primary);}
-  .proj-num{font-family:var(--mono);color:var(--muted);font-size:12px;}
-  .proj-title{font-size:19px;font-weight:700;margin:10px 0 14px;}
-  .proj-row{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:13px;margin-bottom:8px;}
-  .proj-row b{color:var(--accent);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;}
-  .proj-row span{color:var(--muted);}
-  .proj-stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;}
-  .proj-stack span{font-size:11px;font-family:var(--mono);border:1px solid var(--card-border);
-    padding:3px 9px;border-radius:5px;color:var(--muted);}
-  .proj-impact{
-    margin-top:16px;padding-top:14px;border-top:1px solid var(--card-border);
-    font-family:var(--mono);font-size:13px;color:var(--text);
-  }
-  .proj-impact b{color:var(--accent);}
+.tag{
+display:inline-block;
+padding:8px 14px;
+border:1px solid rgba(59,130,246,.3);
+background:rgba(59,130,246,.08);
+border-radius:999px;
+font-size:.82rem;
+color:#8ab4ff;
+margin-bottom:18px;
+}
 
-  /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-  .skill-cat{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:22px;}
-  .skill-cat h4{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:14px;
-    text-transform:uppercase;letter-spacing:1px;}
-  .skill-cat ul{list-style:none;}
-  .skill-cat li{font-size:14.5px;padding:6px 0;color:var(--text);}
+.hero{
+padding:90px 0 60px;
+display:grid;
+grid-template-columns:1.2fr .9fr;
+gap:50px;
+align-items:center;
+}
 
-  /* NUMBERS */
-  .numbers{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-    background:var(--card-border);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;
-  }
-  .num-box{background:var(--bg);padding:38px 20px;text-align:center;}
-  .num-box b{display:block;font-family:var(--mono);font-size:34px;color:var(--text);margin-bottom:6px;}
-  .num-box span{font-size:12.5px;color:var(--muted);}
+.hero h1{
+font-size:3.6rem;
+line-height:1.05;
+margin-bottom:18px;
+}
 
-  /* CONTACT */
-  .contact{text-align:center;}
-  .contact .sec-title{margin-bottom:14px;}
-  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px;}
-  .contact-links a{
-    font-family:var(--mono);font-size:14px;
-    border:1px solid var(--card-border);padding:12px 22px;border-radius:8px;
-    transition:border-color 0.2s, color 0.2s, transform 0.2s;
-  }
-  .contact-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.hero h1 span{
+color:var(--accent);
+}
 
-  footer{text-align:center;padding:32px 6%;color:var(--muted);font-size:13px;
-    border-top:1px solid var(--card-border);font-family:var(--mono);}
+.hero p{
+color:var(--muted);
+font-size:1.08rem;
+margin-bottom:30px;
+}
 
-  @media (max-width:880px){
-    .nav-links{display:none;}
-    .hero{grid-template-columns:1fr;padding-top:120px;}
-    .about-grid{grid-template-columns:1fr;gap:32px;}
-    .proj-grid{grid-template-columns:1fr;}
-    .skills-grid{grid-template-columns:1fr 1fr;}
-    .numbers{grid-template-columns:1fr 1fr;}
-    section{padding:80px 6%;}
-    .hero-stats{flex-wrap:wrap;}
-  }
+.btns{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+border-radius:12px;
+font-weight:600;
+text-decoration:none;
+transition:.3s;
+}
+
+.primary{
+background:var(--accent);
+color:white;
+}
+
+.secondary{
+border:1px solid var(--border);
+color:white;
+}
+
+.primary:hover{transform:translateY(-3px)}
+.secondary:hover{background:#111827}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:45px;
+}
+
+.stat{
+padding:18px;
+background:rgba(255,255,255,.02);
+border:1px solid rgba(255,255,255,.05);
+border-radius:16px;
+text-align:center;
+}
+
+.stat h2{
+font-size:2rem;
+color:white;
+}
+
+.stat p{
+font-size:.9rem;
+margin-top:6px;
+color:var(--muted);
+}
+
+.terminal{
+background:#09090b;
+border:1px solid #222;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 25px 80px rgba(0,0,0,.35);
+}
+
+.term-head{
+display:flex;
+gap:8px;
+padding:14px;
+background:#111;
+}
+
+.dot{
+width:12px;
+height:12px;
+border-radius:50%;
+}
+
+.red{background:#ef4444}
+.yellow{background:#f59e0b}
+.green{background:#22c55e}
+
+.term-body{
+padding:24px;
+font-family:"JetBrains Mono",monospace;
+font-size:.9rem;
+line-height:1.9;
+}
+
+.prompt{color:#22c55e}
+.cmd{color:#60a5fa}
+
+section{
+padding:70px 0;
+}
+
+.title{
+font-size:2.3rem;
+margin-bottom:16px;
+}
+
+.subtitle{
+color:var(--muted);
+max-width:760px;
+margin-bottom:38px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:22px;
+}
+
+.card{
+background:rgba(255,255,255,.02);
+border:1px solid rgba(255,255,255,.05);
+border-radius:20px;
+padding:24px;
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(59,130,246,.35);
+}
+
+.card h3{margin-bottom:12px}
+.card p{color:var(--muted);font-size:.95rem}
+
+.chips{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+
+.chip{
+padding:8px 12px;
+background:#111827;
+border:1px solid var(--border);
+border-radius:999px;
+font-size:.82rem;
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+.job{
+padding-left:24px;
+border-left:3px solid var(--accent);
+}
+
+.job span{
+color:#8ab4ff;
+font-size:.85rem;
+}
+
+.job h3{
+margin:6px 0;
+}
+
+.job ul{
+margin-top:12px;
+padding-left:18px;
+color:var(--muted);
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:24px;
+}
+
+.project{
+background:linear-gradient(180deg,#0f172a,#0a1120);
+border:1px solid rgba(255,255,255,.06);
+border-radius:22px;
+padding:28px;
+}
+
+.project h3{
+margin-bottom:14px;
+}
+
+.project p{
+color:var(--muted);
+}
+
+.project .impact{
+margin-top:20px;
+font-weight:700;
+color:white;
+}
+
+.numbers{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.num{
+text-align:center;
+padding:24px;
+border:1px solid rgba(255,255,255,.05);
+border-radius:18px;
+}
+
+.num h2{
+font-size:2.5rem;
+color:var(--accent);
+}
+
+.contact{
+text-align:center;
+padding:90px 20px;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:16px;
+margin-top:28px;
+}
+
+.contact-links a{
+text-decoration:none;
+padding:14px 20px;
+border-radius:12px;
+border:1px solid var(--border);
+color:white;
+}
+
+footer{
+padding:40px 20px;
+text-align:center;
+color:var(--muted);
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:2.7rem;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+}
+
 </style>
+
 </head>
+
 <body>
 
 <nav>
-  <div class="logo">sham<span>.</span>dev</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <a class="nav-cta" href="#contact">Get in touch →</a>
+
+<div class="nav-inner">
+
+<strong>Sham Melbin S</strong>
+
+<div>
+
+<a href="#about">About</a>
+
+<a href="#experience">Experience</a>
+
+<a href="#projects">Projects</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div>
-    <div class="eyebrow">AVAILABLE FOR OPPORTUNITIES</div>
-    <h1 class="hero-title">Sham Melbin S —<br><span class="grad">Software Engineer</span></h1>
-    <p class="hero-sub">I build <b>full-stack web applications</b> and <b>enterprise-scale systems</b> —
-    from React/Node.js products to large data migrations on Microsoft Azure serving hundreds of
-    live sites. 3 years shipping things that hold up in production.</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">View my work →</a>
-      <a href="#" class="btn btn-ghost">↓ Download résumé</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><b>3+</b><span>Years experience</span></div>
-      <div class="stat"><b>500+</b><span>Sites migrated</span></div>
-      <div class="stat"><b>75%</b><span>Manual effort cut</span></div>
-    </div>
-  </div>
+<div class="container">
 
-  <div class="terminal">
-    <div class="term-bar">
-      <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-      <span class="term-title">sham@portfolio — zsh</span>
-    </div>
-    <div class="term-body" id="term-body">
-      <div class="term-line"><span class="prompt">$</span> whoami</div>
-    </div>
-  </div>
+<section class="hero">
+
+<div>
+
+<div class="tag">AVAILABLE FOR OPPORTUNITIES</div>
+
+<h1>Sham Melbin S <br><span>Software Engineer</span></h1>
+
+<p>
+I build production-ready MERN applications, scalable backend systems,
+and enterprise software using React, Node.js, Express, TypeScript,
+MongoDB, and Azure.
+Three years shipping products that solve real problems.
+</p>
+
+<div class="btns">
+
+<a href="#projects" class="btn primary">View My Work →</a>
+
+<a href="resume.pdf" class="btn secondary">Download Résumé</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+
+<h2>3+</h2>
+
+<p>Years Experience</p>
+
+</div>
+
+<div class="stat">
+
+<h2>100+</h2>
+
+<p>Users Served</p>
+
+</div>
+
+<div class="stat">
+
+<h2>75%</h2>
+
+<p>Manual Work Reduced</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="terminal">
+
+<div class="term-head">
+
+<div class="dot red"></div>
+
+<div class="dot yellow"></div>
+
+<div class="dot green"></div>
+
+</div>
+
+<div class="term-body">
+
+<div><span class="prompt">$</span> whoami</div>
+
+<div class="cmd">Sham Melbin S — Full Stack Software Engineer</div><br>
+
+<div><span class="prompt">$</span> cat experience.log</div>
+
+<div class="cmd">[2023–2025] Avasoft — Enterprise Full Stack Development</div>
+
+<div class="cmd">[2025–2026] Optimista — MERN Attendance Platform</div><br>
+
+<div><span class="prompt">$</span> npm run build</div>
+
+<div class="cmd">✓ React Frontend</div>
+
+<div class="cmd">✓ Node.js APIs</div>
+
+<div class="cmd">✓ MongoDB</div>
+
+<div class="cmd">✓ JWT Authentication</div><br>
+
+<div><span class="prompt">$</span> echo $STATUS</div>
+
+<div class="cmd">open to new opportunities</div>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- ABOUT -->
 <section id="about">
-  <div class="sec-head reveal">
-    <span class="sec-num">01 / About</span>
-    <h2 class="sec-title">What I actually do</h2>
-    <p class="sec-desc">Not a mission statement — just the stack and the kind of problems I go after.</p>
-  </div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>I'm a full-stack engineer working primarily in <b>React, Node.js, TypeScript, and MSSQL</b>,
-      deploying on <b>Microsoft Azure</b> with Blob Storage for large-scale content handling.</p>
-      <p>At Avasoft, I built a data migration platform that moved and validated enterprise content
-      into Azure — and separately led the SharePoint migration itself: <b>500+ sites</b>, engineered
-      end-to-end with automated testing.</p>
-      <p>At Optimista, I shipped a QR-based attendance system solo, front-to-back, and spend a good
-      chunk of my time doing production debugging — finding root causes, not just patching symptoms.</p>
-    </div>
-    <div class="chip-grid reveal">
-      <div class="chip">Microsoft 365 Migration</div>
-      <div class="chip">SharePoint Modernization</div>
-      <div class="chip">JWT Authentication</div>
-      <div class="chip">Microsoft Graph API</div>
-      <div class="chip">Production Debugging</div>
-      <div class="chip">Azure Blob Storage</div>
-      <div class="chip">Enterprise Automation</div>
-      <div class="chip">REST API Design</div>
-    </div>
-  </div>
+
+<h2 class="title">About</h2>
+
+<p class="subtitle">
+I'm a software engineer focused on building full-stack web applications with the MERN stack.
+I enjoy designing APIs, solving production bugs, improving performance,
+and shipping features that people actually use.
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>MERN Development</h3>
+
+<p>React, Node.js, Express, MongoDB, and TypeScript for modern web products.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Backend APIs</h3>
+
+<p>JWT authentication, REST APIs, role-based access, and scalable server architecture.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Production Debugging</h3>
+
+<p>Finding root causes, fixing recurring issues, and improving application stability.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Cloud Deployment</h3>
+
+<p>Azure, Docker, AWS Lightsail, and enterprise deployments.</p>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience">
-  <div class="sec-head reveal">
-    <span class="sec-num">02 / Experience</span>
-    <h2 class="sec-title">Where I've built things</h2>
-  </div>
-  <div class="timeline">
-    <div class="tl-item reveal">
-      <div class="tl-dot"></div>
-      <div class="tl-year">NOV 2025 — PRESENT</div>
-      <div class="tl-role">Software Engineer</div>
-      <div class="tl-company">Optimista</div>
-      <ul class="tl-bullets">
-        <li>Built a full-stack QR-based attendance system end-to-end, cutting manual entry effort by 75%.</li>
-        <li>Root-caused and fixed critical frontend/backend production issues, cutting recurring bugs by 65%.</li>
-      </ul>
-      <div class="tl-stack"><span>React</span><span>Node.js</span><span>REST APIs</span></div>
-    </div>
-    <div class="tl-item reveal">
-      <div class="tl-dot"></div>
-      <div class="tl-year">JAN 2023 — MAR 2025</div>
-      <div class="tl-role">Software Engineer</div>
-      <div class="tl-company">Avasoft</div>
-      <ul class="tl-bullets">
-        <li>Built a data migration application (React, Node.js, TypeScript, MSSQL) into Azure using Blob Storage.</li>
-        <li>Implemented JWT authentication, securing 100% of sensitive routes on the frontend.</li>
-        <li>Led a SharePoint migration across 500+ sites — 70% faster performance, 60% fewer post-migration issues.</li>
-        <li>Wrote PowerShell automation to remove bottlenecks in Graph/Google API-based transfers.</li>
-      </ul>
-      <div class="tl-stack"><span>React</span><span>Node.js</span><span>TypeScript</span><span>MSSQL</span><span>Azure</span></div>
-    </div>
-  </div>
+
+<h2 class="title">Experience</h2>
+
+<p class="subtitle">Building products, APIs, and production systems.</p>
+
+<div class="timeline">
+
+<div class="job">
+
+<span>Nov 2025 — Jun 2026</span>
+
+<h3>Software Engineer • Optimista</h3>
+
+<ul>
+
+<li>Built a QR-based attendance platform using React, Node.js, Express, and MongoDB.</li>
+
+<li>Developed REST APIs, authentication, and reporting features.</li>
+
+<li>Reduced manual tracking effort by 75%.</li>
+
+<li>Resolved production bugs across frontend, backend, and database layers.</li>
+
+</ul>
+
+</div>
+
+<div class="job">
+
+<span>Jan 2023 — Mar 2025</span>
+
+<h3>Software Engineer • Avasoft</h3>
+
+<ul>
+
+<li>Built enterprise applications using React, Node.js, TypeScript, and MSSQL.</li>
+
+<li>Developed secure REST APIs with JWT authentication.</li>
+
+<li>Optimized large-scale content processing and validation systems.</li>
+
+<li>Automated workflows using PowerShell and Graph APIs.</li>
+
+<li>Contributed to enterprise cloud deployments on Azure.</li>
+
+</ul>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
-  <div class="sec-head reveal">
-    <span class="sec-num">03 / Projects</span>
-    <h2 class="sec-title">Featured work</h2>
-    <p class="sec-desc">Three builds that show the range — greenfield product, enterprise migration, and a debugging-heavy fix.</p>
-  </div>
-  <div class="proj-grid">
-    <div class="proj-card reveal">
-      <div class="proj-num">01</div>
-      <div class="proj-title">GRIP Forum — Attendance Platform</div>
-      <div class="proj-row"><b>Problem</b><span>Manual attendance for 100+ member weekly meetings.</span></div>
-      <div class="proj-row"><b>Solution</b><span>QR-based check-in with an admin dashboard.</span></div>
-      <div class="proj-stack"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>JWT</span></div>
-      <div class="proj-impact"><b>Impact →</b> 80% less manual tracking effort, 100+ active users.</div>
-    </div>
-    <div class="proj-card reveal">
-      <div class="proj-num">02</div>
-      <div class="proj-title">M365 SharePoint Migration</div>
-      <div class="proj-row"><b>Challenge</b><span>150+ pages, 80+ libraries, 50GB, live permissions.</span></div>
-      <div class="proj-row"><b>Solution</b><span>Graph API + REST automation for mapping &amp; access control.</span></div>
-      <div class="proj-stack"><span>Graph API</span><span>REST API</span><span>PowerShell</span><span>Azure</span></div>
-      <div class="proj-impact"><b>Impact →</b> 500+ sites migrated, minimal downtime.</div>
-    </div>
-    <div class="proj-card reveal">
-      <div class="proj-num">03</div>
-      <div class="proj-title">Outlook Migration — Bug Reduction</div>
-      <div class="proj-row"><b>Problem</b><span>Recurring migration bugs breaking mail flow.</span></div>
-      <div class="proj-row"><b>Solution</b><span>Root-cause analysis, regression testing, refactoring.</span></div>
-      <div class="proj-stack"><span>Debugging</span><span>Regression Testing</span><span>M365</span></div>
-      <div class="proj-impact"><b>Impact →</b> 70% fewer recurring bugs.</div>
-    </div>
-  </div>
+
+<h2 class="title">Featured Projects</h2>
+
+<p class="subtitle">Full-stack builds that showcase backend engineering, React, and real-world problem solving.</p>
+
+<div class="projects">
+
+<div class="project">
+
+<h3>GRIP Forum — Attendance Platform</h3>
+
+<p>Built a complete MERN application for QR-based attendance, admin dashboards, reporting, and secure authentication.</p>
+
+<div class="chips">
+
+<div class="chip">React</div>
+
+<div class="chip">Node.js</div>
+
+<div class="chip">Express</div>
+
+<div class="chip">MongoDB</div>
+
+<div class="chip">JWT</div>
+
+</div>
+
+<div class="impact">80% less manual tracking • 100+ users</div>
+
+</div>
+
+<div class="project">
+
+<h3>Enterprise Data Platform</h3>
+
+<p>Developed backend services for large-scale enterprise content processing with Azure and SQL Server.</p>
+
+<div class="chips">
+
+<div class="chip">TypeScript</div>
+
+<div class="chip">Node.js</div>
+
+<div class="chip">MSSQL</div>
+
+<div class="chip">Azure</div>
+
+</div>
+
+<div class="impact">High-volume enterprise workflows</div>
+
+</div>
+
+<div class="project">
+
+<h3>Production Bug Reduction</h3>
+
+<p>Performed root-cause analysis, regression testing, and backend refactoring to improve reliability.</p>
+
+<div class="chips">
+
+<div class="chip">Debugging</div>
+
+<div class="chip">Testing</div>
+
+<div class="chip">Refactoring</div>
+
+</div>
+
+<div class="impact">70% fewer recurring issues</div>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
-  <div class="sec-head reveal">
-    <span class="sec-num">04 / Skills</span>
-    <h2 class="sec-title">Toolbox</h2>
-  </div>
-  <div class="skills-grid">
-    <div class="skill-cat reveal">
-      <h4>Frontend</h4>
-      <ul><li>React</li><li>JavaScript</li><li>TypeScript</li><li>HTML / CSS</li></ul>
-    </div>
-    <div class="skill-cat reveal">
-      <h4>Backend</h4>
-      <ul><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>JWT Auth</li></ul>
-    </div>
-    <div class="skill-cat reveal">
-      <h4>Data &amp; Cloud</h4>
-      <ul><li>MSSQL</li><li>MongoDB</li><li>Microsoft Azure</li><li>Blob Storage</li></ul>
-    </div>
-    <div class="skill-cat reveal">
-      <h4>Enterprise / Tools</h4>
-      <ul><li>Graph API</li><li>SharePoint API</li><li>PowerShell</li><li>Git</li></ul>
-    </div>
-  </div>
+
+<h2 class="title">Skills</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Frontend</h3>
+
+<div class="chips">
+
+<div class="chip">React</div>
+
+<div class="chip">JavaScript</div>
+
+<div class="chip">TypeScript</div>
+
+<div class="chip">HTML/CSS</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Backend</h3>
+
+<div class="chips">
+
+<div class="chip">Node.js</div>
+
+<div class="chip">Express.js</div>
+
+<div class="chip">REST APIs</div>
+
+<div class="chip">JWT</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Database & Cloud</h3>
+
+<div class="chips">
+
+<div class="chip">MongoDB</div>
+
+<div class="chip">MSSQL</div>
+
+<div class="chip">Azure</div>
+
+<div class="chip">Docker</div>
+
+<div class="chip">AWS Lightsail</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Tools</h3>
+
+<div class="chips">
+
+<div class="chip">Git</div>
+
+<div class="chip">GitHub</div>
+
+<div class="chip">PowerShell</div>
+
+<div class="chip">Graph API</div>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- NUMBERS -->
-<section id="numbers">
-  <div class="sec-head reveal">
-    <span class="sec-num">05 / By the numbers</span>
-    <h2 class="sec-title">Scale I've worked at</h2>
-  </div>
-  <div class="numbers reveal">
-    <div class="num-box"><b data-target="500">0</b><span>Sites migrated</span></div>
-    <div class="num-box"><b data-target="150">0</b><span>SharePoint pages</span></div>
-    <div class="num-box"><b data-target="75" data-suffix="%">0</b><span>Manual effort reduced</span></div>
-    <div class="num-box"><b data-target="70" data-suffix="%">0</b><span>Bug reduction</span></div>
-  </div>
+<section>
+
+<h2 class="title">By the Numbers</h2>
+
+<div class="numbers">
+
+<div class="num">
+
+<h2>100+</h2>
+
+<p>Users Supported</p>
+
+</div>
+
+<div class="num">
+
+<h2>75%</h2>
+
+<p>Manual Work Reduced</p>
+
+</div>
+
+<div class="num">
+
+<h2>70%</h2>
+
+<p>Recurring Bugs Reduced</p>
+
+</div>
+
+<div class="num">
+
+<h2>3+</h2>
+
+<p>Years Building Software</p>
+
+</div>
+
+</div>
+
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="contact">
-  <div class="sec-head reveal" style="margin:0 auto;">
-    <span class="sec-num">06 / Contact</span>
-    <h2 class="sec-title">Let's build something together</h2>
-    <p class="sec-desc" style="margin:10px auto 0;">Open to full-stack and backend-leaning Software Engineer roles.</p>
-  </div>
-  <div class="contact-links reveal">
-    <a href="mailto:shammelbin@gmail.com">✉ shammelbin@gmail.com</a>
-    <a href="tel:+916383821399">☎ +91 6383821399</a>
-    <a href="#" target="_blank">LinkedIn ↗</a>
-    <a href="#" target="_blank">GitHub ↗</a>
-  </div>
+
+<h2 class="title">Let's Build Something Together</h2>
+
+<p class="subtitle">
+Open to Full Stack, Backend, and MERN Stack Software Engineer opportunities.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:shammelbin@gmail.com">✉ shammelbin@gmail.com</a>
+
+<a href="tel:+916383821399">☎ +91 6383821399</a>
+
+<a href="https://www.linkedin.com/in/sham-melbin-8b074141b/" target="_blank">LinkedIn ↗</a>
+
+<a href="https://github.com/shammelbin" target="_blank">GitHub ↗</a>
+
+</div>
+
 </section>
 
-<footer>© 2026 Sham Melbin S — Built with HTML, CSS &amp; a bit of terminal nostalgia.</footer>
+</div>
 
-<script>
-  // Terminal typing sequence
-  const termBody = document.getElementById('term-body');
-  const sequence = [
-    { type: 'cmd', text: 'whoami' },
-    { type: 'out', html: '<b>Sham Melbin S</b> — Full-Stack Software Engineer<br>Node.js · React · TypeScript · Azure' },
-    { type: 'cmd', text: 'cat experience.log' },
-    { type: 'out', html: '<b>[2023–2025]</b> Avasoft — built Azure migration platform<br><b>[2025–now]</b> Optimista — QR attendance system' },
-    { type: 'cmd', text: './deploy.sh --sites 500 --downtime 0' },
-    { type: 'out', html: '<b>✓</b> 500+ SharePoint sites migrated<br><b>✓</b> 75% manual effort reduced<br><b>✓</b> 70% fewer recurring bugs' },
-    { type: 'cmd', text: 'echo $STATUS' },
-    { type: 'out', html: '<b>open to new opportunities</b>' },
-  ];
+<footer>
 
-  let seqIndex = 0;
-  function typeLine(text, el, cb) {
-    let i = 0;
-    const cursor = document.createElement('span');
-    cursor.id = 'typed-cursor';
-    el.appendChild(cursor);
-    const interval = setInterval(() => {
-      if (i < text.length) {
-        cursor.insertAdjacentText('beforebegin', text[i]);
-        i++;
-      } else {
-        clearInterval(interval);
-        cursor.remove();
-        cb && cb();
-      }
-    }, 28);
-  }
+© 2026 Sham Melbin S — Built with HTML, CSS & a bit of terminal nostalgia.
 
-  function runSequence() {
-    if (seqIndex >= sequence.length) return;
-    const step = sequence[seqIndex];
-    if (step.type === 'cmd') {
-      const line = document.createElement('div');
-      line.className = 'term-line';
-      line.innerHTML = '<span class="prompt">$</span> ';
-      termBody.appendChild(line);
-      typeLine(step.text, line, () => {
-        seqIndex++;
-        setTimeout(runSequence, 250);
-      });
-    } else {
-      const out = document.createElement('div');
-      out.className = 'term-out';
-      out.innerHTML = step.html;
-      out.style.opacity = 0;
-      termBody.appendChild(out);
-      requestAnimationFrame(() => {
-        out.style.transition = 'opacity 0.4s';
-        out.style.opacity = 1;
-      });
-      seqIndex++;
-      setTimeout(runSequence, 500);
-    }
-  }
-  termBody.innerHTML = '';
-  setTimeout(runSequence, 400);
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  // Count-up numbers
-  const numEls = document.querySelectorAll('.num-box b');
-  const numIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const el = e.target;
-        const target = parseInt(el.dataset.target, 10);
-        const suffix = el.dataset.suffix || '+';
-        let cur = 0;
-        const step = Math.max(1, Math.ceil(target / 40));
-        const timer = setInterval(() => {
-          cur += step;
-          if (cur >= target) { cur = target; clearInterval(timer); }
-          el.textContent = cur + suffix;
-        }, 30);
-        numIO.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  numEls.forEach(el => numIO.observe(el));
-</script>
+</footer>
 
 </body>
 </html>
